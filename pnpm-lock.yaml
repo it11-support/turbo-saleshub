@@ -106,8 +106,8 @@ importers:
         specifier: ^10.11.0
         version: 10.11.0
       pm2:
-        specifier: ^7.1.3
-        version: 7.1.3
+        specifier: ^7.1.4
+        version: 7.1.4
       postcss:
         specifier: ^8.5.34
         version: 8.5.34
@@ -3987,8 +3987,8 @@ packages:
     resolution: {integrity: sha512-YJx6RXKrVrWaphEYf++EdOOx9EH18vM8RSZN/P1Y+NokTKqYAca/ejXwVLyiEpNju4HPZEk3Y2uZouwMqUlcgg==}
     engines: {node: '>=4.0.0'}
 
-  pm2@7.1.3:
-    resolution: {integrity: sha512-vUwU1LE6VK8R2s8N7nmnfvkOVH4F4LoaYMMJzd0hYSsYmiJ2kDGp3rkIDszL/h7NSxe7WfJVsyBzhCgjaNlxSQ==}
+  pm2@7.1.4:
+    resolution: {integrity: sha512-VYvhFCuuPUJEJFq476Zzz6vZQhNduLiGM21H+jeImck5iZgyyBcDq0FZUa8CU51YplLU0iUEnonx3WmjR446Bg==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -4751,18 +4751,6 @@ packages:
 
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
-
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
 
   ws@8.21.3:
     resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
@@ -8416,7 +8404,7 @@ snapshots:
       array.prototype.flatmap: 1.3.3
       es-errors: 1.3.0
       object.entries: 1.1.9
-      semver: 6.3.2
+      semver: 6.3.1
 
   node-fetch-native@1.6.7: {}
 
@@ -8577,7 +8565,7 @@ snapshots:
       run-series: 1.1.9
       tv4: 1.3.0
 
-  pm2@7.1.3:
+  pm2@7.1.4:
     dependencies:
       '@pm2/js-api': 0.8.1
       '@pm2/pm2-version-check': 1.0.4
@@ -8602,7 +8590,7 @@ snapshots:
       readdirp: 3.6.0
       semver: 7.7.2
       tx2: 1.0.5
-      ws: 8.21.0
+      ws: 8.23.1
     optionalDependencies:
       fsevents: 2.3.3
     transitivePeerDependencies:
@@ -9536,8 +9524,6 @@ snapshots:
   word@0.3.0: {}
 
   wrappy@1.0.2: {}
-
-  ws@8.21.0: {}
 
   ws@8.21.3: {}
 
