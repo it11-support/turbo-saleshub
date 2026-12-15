@@ -3,15 +3,18 @@
 import { FormData, IResSingle, ISalesPerson, ISubGroup, IVisit } from '@saleshub-tsm/types'
 import dayjs from 'dayjs'
 import { useRouter } from 'next/navigation'
+import { Message } from 'primereact/message'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { BaseDialog, FormDropdown, FormInput, FormTextarea } from '@/components/base'
 import { useFetch } from '@/hooks/useFetch'
 import { useAuth } from '@/layout/context/AuthContext'
+import { useGlobalToast } from '@/layout/context/ToastContext'
 import { useScheduleDialog, useScheduleStore } from '@/stores'
 import { useCustomerStore } from '@/stores/customers'
 
 const NewCustomerDialog = () => {
+  const { showToast } = useGlobalToast()
   const { activeDialog, hide } = useScheduleDialog()
   const { isAdmin, user } = useAuth()
   const [localSearch, setLocalSearch] = useState<string>('')
@@ -42,19 +45,19 @@ const NewCustomerDialog = () => {
     }
 
     if (!newCustomerForm.subgroup) {
-      errors.subgroup = 'Contact person is required'
+      errors.subgroup = 'Subgroup is required'
     }
 
     if (!newCustomerForm.CntctPrsn) {
       errors.CntctPrsn = 'Contact person is required'
     }
 
-    if (!newCustomerForm.Phone1 && !newCustomerForm.Cellular) {
+    if (!newCustomerForm.Phone1?.trim() && !newCustomerForm.Cellular?.trim()) {
       errors.Phone1 = 'Phone or mobile number is required'
       errors.Cellular = 'Phone or mobile number is required'
     }
 
-    if (!newCustomerForm.SlpCode) {
+    if (newCustomerForm.SlpCode == null) {
       errors.SlpCode = 'Sales person is required'
     }
 
@@ -66,9 +69,8 @@ const NewCustomerDialog = () => {
       errors.Address = 'Address is required'
     }
 
-    if (errors) {
-      setErrors(errors)
-    }
+    setErrors(errors)
+
     return Object.keys(errors).length === 0
   }
 
@@ -100,20 +102,27 @@ const NewCustomerDialog = () => {
     } else {
       setNewCustomerForm({
         ...newCustomerForm,
-        SlpCode: user?.sales_person?.SlpCode || null,
-        SalesName: user?.sales_person?.SlpName || null,
+        SlpCode: user?.sales_person?.SlpCode ?? null,
+        SalesName: user?.sales_person?.SlpName ?? null,
       })
     }
   }, [isAdmin, user])
 
   const handlePhoneChange =
     (field: 'Phone1' | 'Cellular') => (e: React.ChangeEvent<HTMLInputElement>) => {
-      setNewCustomerForm({
+      const updatedForm = {
         ...newCustomerForm,
         [field]: e.target.value,
-      })
-      if (errors[field]) {
-        setErrors({ ...errors, [field]: '' })
+      }
+
+      setNewCustomerForm(updatedForm)
+
+      if (updatedForm.Phone1?.trim() || updatedForm.Cellular?.trim()) {
+        setErrors((prev) => ({
+          ...prev,
+          Phone1: '',
+          Cellular: '',
+        }))
       }
     }
 
@@ -160,24 +169,44 @@ const NewCustomerDialog = () => {
       setErrors((prev) => ({ ...prev, customer: 'Customer not found' }))
     }
   }, [customers, localSearch])
+
   const submitHandler = async () => {
-    if (validateForm()) {
+    if (!validateForm()) return
+
+    try {
       const res = await createNewCustomer()
 
-      const paylaod: Partial<IVisit> = {
-        sales_person_id: Number(res?.sales_person?.id),
-        customer_id: Number(res?.id),
+      if (!res?.id) {
+        throw new Error('Failed to create customer')
+      }
+
+      const payload: Partial<IVisit> = {
+        sales_person_id: Number(res.sales_person?.id),
+        customer_id: Number(res.id),
         visit_date: dayjs().format('YYYY-MM-DD'),
       }
 
-      const newVisit = await createVisitSchedule(paylaod)
-      if (newVisit?.id) {
-        router.push(`/visits/${newVisit.id}`)
+      const newVisit = await createVisitSchedule(payload)
+
+      if (!newVisit?.id) {
+        throw new Error('Failed to create visit schedule')
       }
+
+      router.push(`/visits/${newVisit.id}`)
       handleCloseDialog()
+    } catch (error: any) {
+      showToast({
+        severity: 'error',
+        summary: 'Failed',
+        detail:
+          error?.response?.data?.message ||
+          error?.data?.message ||
+          error?.message ||
+          'An unexpected error occurred',
+      })
     }
-    return
   }
+
   const handleSlpChange = (e: any) => {
     if (errors.SlpCode) {
       setErrors({ ...errors, SlpCode: '' })
@@ -206,8 +235,8 @@ const NewCustomerDialog = () => {
   const handleCloseDialog = () => {
     setErrors({})
     setNewCustomerForm({
-      SlpCode: user?.sales_person?.SlpCode || null,
-      SalesName: user?.sales_person?.SlpName || null,
+      SlpCode: user?.sales_person?.SlpCode ?? null,
+      SalesName: user?.sales_person?.SlpName ?? null,
     })
     hide()
   }
@@ -220,6 +249,7 @@ const NewCustomerDialog = () => {
       onConfirm={submitHandler}
       confirmLabel="Save"
       cancelLabel="Cancel"
+      confirmDisabled={newCustomerForm.SlpCode == null}
       className="mx-auto md:w-30rem"
       style={{ width: '100%', maxWidth: '500px' }}
     >
@@ -328,7 +358,7 @@ const NewCustomerDialog = () => {
           <FormDropdown
             id="SalesPerson"
             label="Sales Person"
-            value={newCustomerForm.SlpCode || null}
+            value={newCustomerForm.SlpCode ?? null}
             onChange={handleSlpChange}
             options={salesPersonOptions}
             placeholder="Select Sales Person"
@@ -374,6 +404,20 @@ const NewCustomerDialog = () => {
           className="w-full"
           error={errors.Address || undefined}
         />
+
+        {newCustomerForm.SlpCode == null && (
+          <div className="col-12">
+            <Message
+              severity="warn"
+              className="w-full"
+              text={
+                isAdmin
+                  ? 'Please select a sales person.'
+                  : 'Your account is not linked to a sales person. Please contact your administrator.'
+              }
+            />
+          </div>
+        )}
       </div>
     </BaseDialog>
   )

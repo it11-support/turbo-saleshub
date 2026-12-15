@@ -18,6 +18,7 @@ type BaseDialogProps = Omit<DialogProps, 'children'> & {
   loading?: boolean
   className?: string
   style?: React.CSSProperties
+  confirmDisabled?: boolean
 }
 
 const BaseDialog = ({
@@ -37,6 +38,7 @@ const BaseDialog = ({
   className = 'mx-auto md:w-30rem',
   style = { width: '100%', maxWidth: '500px' },
   onHide,
+  confirmDisabled = false,
   ...dialogProps
 }: BaseDialogProps) => {
   const [internalLoading, setInternalLoading] = React.useState(false)
@@ -71,13 +73,14 @@ const BaseDialog = ({
       />
       <Button
         outlined
+
         icon={confirmIcon}
         severity={confirmSeverity}
         className="btn btn-primary mr-2"
         onClick={handleConfirm}
         label={confirmLabel}
         type="button"
-        disabled={isLoading}
+        disabled={isLoading || confirmDisabled}
         loading={isLoading}
       />
     </div>

@@ -250,7 +250,7 @@ export const useCustomerStore = create<ICustomerState>()((set, get) => ({
       return res.data?.newCustomer ?? null
     } catch (err) {
       console.error('Failed to create new customer:', err)
-      return null
+      throw err
     }
   },
 }))
