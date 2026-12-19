@@ -67,7 +67,7 @@
     "csv-parse": "^7.0.3",
     "date-fns": "^4.4.0",
     "dayjs": "^1.11.23",
-    "eslint-plugin-import-x": "^4.20.0",
+    "eslint-plugin-import-x": "^4.20.2",
     "express-rate-limit": "^8.7.6",
     "helmet": "^8.3.1",
     "install": "^0.13.0",
