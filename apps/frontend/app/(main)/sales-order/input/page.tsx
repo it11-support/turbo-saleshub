@@ -1,6 +1,6 @@
 'use client'
 
-import SalesOrderEntryPage from '../components/orders/SalesOrderEntryPage'
+import SalesOrderEntryPage from '../../components/orders/SalesOrderEntryPage'
 
 const SalesOrderPage = () => {
   return (

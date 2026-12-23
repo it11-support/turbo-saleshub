@@ -9,6 +9,7 @@ export type IntegrationScope =
   | 'catalog:read'
   | 'customers:read'
   | 'order:create'
+  | 'order:read'
   | 'products:read'
 
 export const generateOrderPortalToken = (

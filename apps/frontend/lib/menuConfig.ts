@@ -75,7 +75,12 @@ export const menuConfig: MenuSection[] = [
       {
         label: 'Input Order',
         icon: 'pi pi-shopping-cart',
-        to: '/sales-order',
+        to: '/sales-order/input',
+      },
+      {
+        label: 'Orders',
+        icon: 'pi pi-list',
+        to: '/sales-order/history',
       },
     ],
   },

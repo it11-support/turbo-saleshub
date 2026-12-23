@@ -32,6 +32,7 @@ export const getOrderPortalToken = async (
     'sap:stock',
     'sap:price',
     'order:create',
+    'order:read'
   ])
 
   res.setHeader('Cache-Control', 'no-store')
