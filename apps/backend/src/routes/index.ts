@@ -17,6 +17,7 @@ import activityLog from './activity-log.js'
 import followUpsRoute from './follow-ups.js'
 import notificationRoute from './notifications.js'
 import competitorRoute from './competitors.js'
+import orderRoute from './orders.js'
 
 const router = Router();
 
@@ -38,5 +39,6 @@ router.use('/activity-log', activityLog)
 router.use('/follow-ups', followUpsRoute)
 router.use('/notifications', notificationRoute)
 router.use('/competitors', competitorRoute)
+router.use('/order', orderRoute)
 
 export default router;
