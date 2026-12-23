@@ -16,7 +16,7 @@
     "@types/node": "25.9.13",
     "chart.js": "4.6.3",
     "cookies-next": "^6.2.0",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "ofetch": "^1.5.1",
     "primeflex": "^4.0.0",
     "primeicons": "^7.0.0",
@@ -35,7 +35,7 @@
     "@typescript-eslint/eslint-plugin": "8.76.0",
     "@typescript-eslint/parser": "8.76.0",
     "eslint": "10.17.0",
-    "eslint-config-next": "^16.5.1",
+    "eslint-config-next": "^16.5.3",
     "prettier": "^3.10.3",
     "sass": "^1.109.0"
   }
