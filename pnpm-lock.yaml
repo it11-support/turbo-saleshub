@@ -91,8 +91,8 @@ importers:
         specifier: ^0.577.0
         version: 0.577.0(react@19.3.1)
       mariadb:
-        specifier: ^3.5.5
-        version: 3.5.5
+        specifier: ^3.5.6
+        version: 3.5.6
       moment:
         specifier: ^2.31.0
         version: 2.31.0
@@ -3764,8 +3764,8 @@ packages:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
 
-  lru-cache@11.5.3:
-    resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
+  lru-cache@11.6.0:
+    resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
     engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
@@ -3791,8 +3791,8 @@ packages:
     resolution: {integrity: sha512-3m0vdfgRkjle5/9hHl4R7rlVvnDA7QfuFSNkdIAQNROWKOS0J3b9IQK9HaZSCGEVKiDUbFXFiINfC+cmR5P/aA==}
     engines: {node: '>= 20.0.0'}
 
-  mariadb@3.5.5:
-    resolution: {integrity: sha512-xvR622+h/ANbFvbi5SCkGnJWAFG2pGCUdSyISXXU3ObJ+P2X8KqdF8goCXquCD/lKnmqDeWfgTt1YY7dDI5i2Q==}
+  mariadb@3.5.6:
+    resolution: {integrity: sha512-6jRhemv/p+BmNrkxQ6cAuu0rQS50ZXI31SsZi0iWx1AtMrmjFvErcejkhIk5Gn84ss8aHGmk6bfwZswdT6pdHg==}
     engines: {node: '>= 20.0.0'}
 
   math-intrinsics@1.1.0:
@@ -8456,7 +8456,7 @@ snapshots:
     dependencies:
       js-tokens: 4.0.0
 
-  lru-cache@11.5.3: {}
+  lru-cache@11.6.0: {}
 
   lru-cache@5.1.1:
     dependencies:
@@ -8478,15 +8478,15 @@ snapshots:
       '@types/node': 25.9.13
       denque: 2.1.0
       iconv-lite: 0.7.3
-      lru-cache: 11.5.3
+      lru-cache: 11.6.0
 
-  mariadb@3.5.5:
+  mariadb@3.5.6:
     dependencies:
       '@types/geojson': 7946.0.16
       '@types/node': 25.9.13
       denque: 2.1.0
       iconv-lite: 0.7.3
-      lru-cache: 11.5.3
+      lru-cache: 11.6.0
 
   math-intrinsics@1.1.0: {}
 
