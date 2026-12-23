@@ -75,6 +75,7 @@ export const login = async (req: AuthenticatedRequest<LoginRequest>, res: Respon
         email: user.email,
         username: user.username,
         role: user.roles.role,
+        sales_person: user.sales_person
       },
       expiresIn
     );

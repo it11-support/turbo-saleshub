@@ -41,6 +41,7 @@ jobs:
             JWT_SECRET=${{ secrets.JWT_SECRET }}
             SOCKET_IO_CLIENT_URL=${{ secrets.SOCKET_IO_CLIENT_URL }}
             CLIENT_URL=${{ secrets.CLIENT_URL }}
+            SALESHUB_INTEGRATION_SECRET=${{secrets.SALESHUB_INTEGRATION_SECRET}}
             REDIS_HOST=127.0.0.1
             REDIS_PORT=6379
             TZ=Asia/Makassar
@@ -56,6 +57,7 @@ jobs:
             NEXT_REMOTE_HOSTNAME=${{ secrets.NEXT_REMOTE_HOSTNAME }}
             NEXT_REMOTE_PATH=${{ secrets.NEXT_REMOTE_PATH }}
             NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_ORDER_PORTAL_API_URL=${{secrets.NEXT_PUBLIC_ORDER_PORTAL_API_URL}}
             NODE_ENV=production
             PORT=3001
             TZ=Asia/Makassar

@@ -68,7 +68,17 @@ export const menuConfig: MenuSection[] = [
       },
     ],
   },
-
+  {
+    label: 'Sales',
+    roles: ['sales'],
+    items: [
+      {
+        label: 'Input Order',
+        icon: 'pi pi-shopping-cart',
+        to: '/sales-order',
+      },
+    ],
+  },
   {
     label: ' Visit Status',
     roles: ['admin', 'sales'],
