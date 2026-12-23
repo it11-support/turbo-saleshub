@@ -126,7 +126,7 @@ export const getScheduleBySalsePerson = async (req: Request, res: Response) => {
     res.json(result);
   } catch (error) {
     console.error('❌ Error fetching schedules:', error);
-    res.status(500).json({ message: 'Server error', error });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
@@ -216,7 +216,7 @@ export const generateScheduleByRules = async (req: Request, res: Response) => {
     res.status(200).json({ message: 'Schedules generated', data: response });
   } catch (error) {
     console.error('Error generating schedules:', error);
-    res.status(500).json({ message: 'Server error', error });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
@@ -658,7 +658,7 @@ export const getScheduleByDate = async (req: AuthenticatedRequest, res: Response
 
   } catch (error) {
     console.error('Error generating schedules:', error);
-    res.status(500).json({ message: 'Server error', error });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
