@@ -132,7 +132,7 @@ export type SapPriceResponse = {
 }
 
 export type CreateOrderPayload = {
-  kind: 'order'
+  channel: string
   cardCode: string
   items: {
     itemCode: string
@@ -145,7 +145,6 @@ export type CreateOrderPayload = {
 export type CreateOrderResponse = {
   data: {
     id: string
-    kind: 'order'
     status: string
   }
 }

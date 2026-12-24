@@ -189,7 +189,7 @@ const ProductSelection = ({ customer, onSelect }: ProductSelectionProps) => {
     setCreatedOrderId(null)
 
     const payload: CreateOrderPayload = {
-      kind: 'order',
+      channel: 'saleshub',
       cardCode: customer.CardCode,
       items: cart.map((item) => ({
         itemCode: item.product.itemCode,
