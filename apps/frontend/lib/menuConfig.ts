@@ -117,7 +117,27 @@ export const menuConfig: MenuSection[] = [
       },
     ],
   },
-
+  {
+    label: ' Product Survey',
+    roles: ['admin', 'sales'],
+    items: [
+      {
+        label: 'Master Product',
+        icon: 'pi pi-fw pi-box',
+        to: '/survey/master-products',
+      },
+      {
+        label: 'Input Survey',
+        icon: 'pi pi-fw pi-pencil',
+        to: '/survey/input-survey',
+      },
+      {
+        label: 'Survey List',
+        icon: 'pi pi-fw pi-list',
+        to: '/survey/list',
+      },
+    ],
+  },
   {
     label: 'Settings',
     roles: ['admin', 'sales'],

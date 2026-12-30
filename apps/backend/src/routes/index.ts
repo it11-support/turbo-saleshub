@@ -18,6 +18,7 @@ import followUpsRoute from './follow-ups.js'
 import notificationRoute from './notifications.js'
 import competitorRoute from './competitors.js'
 import orderRoute from './orders.js'
+import productSurveys from './product-surveys.js'
 
 const router = Router();
 
@@ -40,5 +41,6 @@ router.use('/follow-ups', followUpsRoute)
 router.use('/notifications', notificationRoute)
 router.use('/competitors', competitorRoute)
 router.use('/order', orderRoute)
+router.use('/product-surveys', productSurveys)
 
 export default router;

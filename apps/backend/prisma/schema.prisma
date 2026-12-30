@@ -66,28 +66,29 @@ model customers {
 
   subgroup subgroups? @relation(fields: [IndustryC], references: [IndCode])
 
-  sales_invoices      sales_invoices[]
-  returs              retur_invoices[]
-  orders              orders[]
-  sales_visit_rules   sales_visit_rules[]
-  schedule            sales_visit_schedules[]
-  visits              visits[]
-  rfm                 customer_rfm?
-  potential_customer  user_potential_customers[]
+  sales_invoices     sales_invoices[]
+  returs             retur_invoices[]
+  orders             orders[]
+  sales_visit_rules  sales_visit_rules[]
+  schedule           sales_visit_schedules[]
+  visits             visits[]
+  rfm                customer_rfm?
+  potential_customer user_potential_customers[]
 
   daily_sales_summary daily_sales_summary_view[]
+  product_surveys     product_surveys[]
 }
 
-model user_potential_customers  {
+model user_potential_customers {
   id              BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
   sales_person_id BigInt   @db.UnsignedBigInt
   customer_id     BigInt   @db.UnsignedBigInt
   created_at      DateTime @default(now())
   updated_at      DateTime @updatedAt
 
-  sales_person sales_persons @relation(fields: [sales_person_id],references: [id],onDelete: Cascade)
+  sales_person sales_persons @relation(fields: [sales_person_id], references: [id], onDelete: Cascade)
 
-  customer customers @relation(fields: [customer_id],references: [id],onDelete: Cascade)
+  customer customers @relation(fields: [customer_id], references: [id], onDelete: Cascade)
 
   @@unique([customer_id])
   @@index([sales_person_id])
@@ -663,9 +664,10 @@ model users {
   roles             roles     @relation(fields: [role_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "users_role_id_foreign")
   teams             teams?    @relation(fields: [team_id], references: [id], onUpdate: Restrict, map: "users_team_id_foreign")
 
-  sales_person        sales_persons?             @relation(fields: [sales_person_id], references: [id])
-  activities          user_activity[]
-  notifications       notifications[]
+  sales_person    sales_persons?    @relation(fields: [sales_person_id], references: [id])
+  activities      user_activity[]
+  notifications   notifications[]
+  product_surveys product_surveys[]
 
   @@index([role_id], map: "users_role_id_foreign")
   @@index([team_id], map: "users_team_id_foreign")
@@ -738,6 +740,73 @@ model orders {
   @@unique([DocNum, LineNum], map: "orders_docnum_linenum_unique")
   @@index([CardCode, DocDate])
   @@index([CardCode, DocNum])
+}
+
+model product_survey_brands {
+  id         BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  name       String   @unique(map: "uk_survey_brand_name") @db.VarChar(100)
+  is_active  Boolean  @default(true)
+  created_at DateTime @default(now()) @db.DateTime(0)
+  updated_at DateTime @default(now()) @updatedAt @db.DateTime(0)
+
+  survey_items product_survey_items[]
+
+  @@index([is_active], map: "idx_survey_brand_active_sort")
+}
+
+model product_surveys {
+  id             BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id        BigInt   @db.UnsignedBigInt
+  customer_id    BigInt?  @db.UnsignedBigInt
+  customer_name  String   @db.VarChar(255)
+  segment        String?  @db.VarChar(100)
+  pic_name       String?  @db.VarChar(100)
+  contact_number String?  @db.VarChar(50)
+  address        String?  @db.Text
+  city           String?  @db.VarChar(100)
+  survey_date    DateTime @db.Date
+  notes          String?  @db.Text
+  created_at     DateTime @default(now()) @db.DateTime(0)
+  updated_at     DateTime @default(now()) @updatedAt @db.DateTime(0)
+
+  user     users                  @relation(fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_survey_user")
+  customer customers?             @relation(fields: [customer_id], references: [id], onDelete: SetNull, onUpdate: Cascade, map: "fk_survey_customer")
+  items    product_survey_items[]
+
+  @@index([user_id, survey_date], map: "idx_survey_user_date")
+  @@index([customer_id, survey_date], map: "idx_survey_customer_date")
+  @@index([survey_date], map: "idx_survey_date")
+}
+
+model product_survey_items {
+  id         BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  survey_id  BigInt   @db.UnsignedBigInt
+  brand_id   BigInt   @db.UnsignedBigInt
+  is_used    Boolean
+  created_at DateTime @default(now()) @db.DateTime(0)
+  updated_at DateTime @default(now()) @updatedAt @db.DateTime(0)
+
+  survey product_surveys @relation(fields: [survey_id], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "fk_survey_item_survey")
+
+  brand product_survey_brands @relation(fields: [brand_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_survey_item_brand")
+
+  variants product_survey_item_variants[]
+
+  @@unique([survey_id, brand_id], map: "uk_survey_item_brand")
+  @@index([brand_id, is_used], map: "idx_survey_item_brand_usage")
+}
+
+model product_survey_item_variants {
+  id             BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  survey_item_id BigInt   @db.UnsignedBigInt
+  variant        String?  @db.VarChar(255)
+  price          Decimal? @db.Decimal(18, 4)
+  created_at     DateTime @default(now()) @db.DateTime(0)
+  updated_at     DateTime @default(now()) @updatedAt @db.DateTime(0)
+
+  survey_item product_survey_items @relation(fields: [survey_item_id], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "fk_survey_variant_item")
+
+  @@index([survey_item_id], map: "idx_survey_item_variant")
 }
 
 enum dayOfWeeks {
