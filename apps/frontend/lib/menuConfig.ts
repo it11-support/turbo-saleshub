@@ -123,6 +123,7 @@ export const menuConfig: MenuSection[] = [
     items: [
       {
         label: 'Master Product',
+        roles: ['admin'],
         icon: 'pi pi-fw pi-box',
         to: '/survey/master-products',
       },

@@ -153,7 +153,7 @@ const SurveyListPage = () => {
     />
   )
 
-  const tableHeader = (
+  const tableHeader = isAdmin && (
     <div className="flex justify-content-end align-items-center gap-2">
       <Button
         label="Export Excel"
