@@ -17,7 +17,7 @@
     "globals": "^17.15.1",
     "scheduler": "^0.28.0",
     "ts-node": "^10.9.2",
-    "turbo": "^2.11.17",
+    "turbo": "^2.11.18",
     "typescript": "5.9.3",
     "typescript-eslint": "^8.77.0"
   },
